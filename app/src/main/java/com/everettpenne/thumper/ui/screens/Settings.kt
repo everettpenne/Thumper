@@ -102,6 +102,10 @@ fun SettingsScreen(nav: Navigator, onBack: () -> Unit) {
                     }
                 }
             }
+            // The suite's look (Uno Launcher's): Standard, Frosted Glass, Hyper Glass, and Reduce Transparency.
+            Group("Look", footer = "The same looks as Uno Launcher. Reduce Transparency draws plain cards instead of glass, in every look.") {
+                com.everettpenne.glass.GlassLookRows(com.everettpenne.glass.rememberGlassLookSetting())
+            }
             Group("Playback") {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     Labeled("Skip back") { SKIPS.forEach { s -> GlassChip(s == back, { settings.setSkipBack(s) }) { Text("${s}s") } } }

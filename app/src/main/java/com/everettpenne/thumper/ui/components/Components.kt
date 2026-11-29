@@ -191,7 +191,7 @@ fun MiniPlayer(onOpen: () -> Unit, modifier: Modifier = Modifier) {
     val ink = glassPalette().ink
     val fraction = if (pb.durationMs > 0) (pb.positionMs.toFloat() / pb.durationMs).coerceIn(0f, 1f) else 0f
     Box(modifier.fillMaxWidth().padding(horizontal = 16.dp).height(64.dp).testTag("mini-player")
-        .glassSurface(RoundedCornerShape(percent = 50), blurRadius = 8f, lensHeight = 22f, lensAmount = 32f).clip(RoundedCornerShape(percent = 50)).clickable(onClick = onOpen)) {
+        .glassSurface(role = com.everettpenne.glass.GlassRole.CHROME, shape = RoundedCornerShape(percent = 50), blurRadius = 8f, lensHeight = 22f, lensAmount = 32f).clip(RoundedCornerShape(percent = 50)).clickable(onClick = onOpen)) {
         Row(Modifier.fillMaxSize().padding(start = 10.dp, end = 6.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Artwork(pb.artworkUrl, 44.dp, radius = 22.dp)

@@ -21,4 +21,4 @@ object Thumper {
 
 @Composable
 fun ThumperTheme(content: @Composable () -> Unit) =
-    GlassTheme(GlassColors(accent = Thumper.accent, red = Thumper.red, green = Thumper.green), content)
+    GlassTheme(GlassColors(accent = Thumper.accent, red = Thumper.red, green = Thumper.green), appearance = com.everettpenne.glass.rememberGlassLookSetting().appearance, content = content)
